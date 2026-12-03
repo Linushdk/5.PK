@@ -19,6 +19,12 @@
 \usepackage{xurl}                    
 \usepackage{hyperref}   
 \usepackage{fontspec}
+\usepackage{csquotes}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{enumitem}
 
 \usepackage[
     backend=biber,
@@ -41,16 +47,17 @@
 \setmainfont{Arial}
 
 \title{
-    \includegraphics[width=5cm]{logo.PNG} \\
+    \includegraphics[width=5cm]{bilder/logo.PNG} \\
     \vspace{2cm}
     \textbf{Kryptographie im Vergleich}
     \noindent\rule{\linewidth}{0.4pt}
-    {\normalsize\textbf{Thema}}\\
-    {\large Vergleich klassischer und moderner Verschlüsselungsverfahren sowie Entwicklung eines eigenes Verfahren.}\\
-    {\normalsize\textbf{Problemfrage}}\\
-    {\large Inwiefern lassen sich klassische, moderne, und ein selbst entwickeltes Verschlüsselungsverfahren anhand ihrer mathematischen Grundlagen, Sicherheit und Funktionsweise Vergleichen?}
+    {\large \color{MidnightBlue} Vergleich klassischer und moderner Verschlüsselungsverfahren sowie Entwicklung eines eigenes Verfahren.}\\
     \vspace{2cm}
-}
+    {\normalsize\textbf{Problemfrage}}\\
+    {\large Inwiefern lassen sich klassische, moderne, und ein selbst entwickeltes Verschlüsselungsverfahren anhand ihrer mathematischen Grundlagen, Sicherheit und Funktionsweise Vergleichen?}\\
+    \vspace{1cm}
+    {\normalsize {Bewertete Lernleistung Informatik}}
+} 
 \author{Linus Nikolas Handke}
 
 \begin{document}
@@ -59,9 +66,6 @@
 \begin{titlepage}
     \centering
     \maketitle
-
-  {\normalsize BLL; Informatik, Mathematik; Herr Lessing\par}
-    \thispagestyle{empty}  
 \end{titlepage}
 
 \tableofcontents
@@ -69,12 +73,76 @@
 \clearpage
 \setcounter{page}{3}
 
+\section{Einleitung}
+
+\subsection{Geheimhaltung von Nachrichten}
+Im allgeimeinen gibt es zwei Arten Nachrichten zu vor Dritte zu verbergen. Entweder indem Man die Nachricht versteckt, so das ein Dritter diese, bis das Versteck enthüllt wurde, nicht lesen kann. Oder indem Man die Nachricht durch Verschlüsselung unlesbar macht.  
+\subsubsection{Steganographie}
+Bei der Steganographie wird die Nachricht in eine Hülle gesteckt, so dass diese Nachricht über offene Datennetze kommunieziert werden kann ohne dass diese geheizuhaltene Nachricht für Dritte erkennbar ist. Dabei kann die Hülle ein beleibiges Medium sein wie z.B. Musik Bilder Videos. Die Steganographie verändert beim Verstecken also die Hülle indem der Klartext versteckt wird. Die veränderte Hülle soll dabei auf jeden, der nicht den passenden Schlüssel hat, unverändert wirken. \parencite[1]{federrathSteganographieRechnernetzen}
+\subsubsection{Kryptographie}
+Die Kryptographie hingegen ist die \enquote{Lehre von der Geheimhaltung von Informationen durch die Verschlüsselung von Daten. Im weiteren Sinne: Wissenschaft von der Übermittlung, Speicherung und Verarbeitung von Daten in einer von potentiellen Gegnern bedrohten
+Umgebung.} \parencite[1]{koeblerEinfuehrungKryptologie} \\
+Grundsätzlich gibt es einmal die klassischen Verschlüsselungsverfahren und die modernen Verschlüsselungsverfahren. Die klassischen Verschlüsselungsverfahren sind historisch vor der Zeit der Computer entstanden und wurden meist von Hand oder mechanischen Maschienen verschlüsselt. Die modernen Verfahren entstanden mit der erfindung der Computer. Durch die höhere Rechenleistung konnte er komplexere mathematischen Prozesse berechnen.
+
+\subsection{Hinführung zur Problemfrage}
+Kryptographie ist heutzutage der Grundbaustein für IT-Sicherheit. Aber auch schon früher war sie eins der wichtigsten mittel um Vertrauliche Informationen vor unbefugtren zu verwahren. Vorallem in politschen Konflikten waren die klassischen Verschlüsselungsverfahren nicht weg zu denken. Bekannte Verschlüsselungsmaschienen wie die Enigma oder die Lorenz SZ40 wurden im 2. Weltkrieg viel benutzt. Aber im laufe der Zeit und durch die entstehnung des Computerts wurden die modernen Verfahren, durch koplexere Marthematischen konzepten deutlich relevanter.
+Ziel dieser Arbeit ist es, diese [mit ausgewählten] Verfahren anhand ihrer Mathematischen Grundlagen und Sicherheit zu Vergleichen und mit einem Selbstentwickelten Verfahren gegenüberzustellen. Dabei steht folgende Problemfrage im Mittelpunkt:\\
+\begin{center}
+    \textbf{Inwiefern lassen sich klassische, moderne, und ein selbst entwickeltes Verschlüsselungsverfahren anhand ihrer mathematischen Grundlagen, Sicherheit und Funktionsweise Vergleichen?} 
+\end{center}
+
+Um diese zu beantworten werde ich als ersten die Mathematischen Grundlagen und Funktionsweise von ausgewählten Verfahren erläutern und anschließend durch ausgewählter Kritärien Vergleichen. Aus den gewonnen Ergebnissen werde ich ein Verschlüsselungsverfahren selbst entwickeln und die struckturellen Unterschiede vergleichen.
+
+
+\subsection{Abgrenzung der Untersuchung}
+[muss nicht kann noch]
+
+\section{Grundlagen der Kryptographie}
+
+\subsection{Grundbegriffe}
+Ein Hauptprinzip der Kryptographie ist das verschlüsseln bzw. \textbf{Chiffrieren} von Informationen(\textbf{Klartext}). Der Klartext ist dabei die unverschlüsselte Information. Dieser wird mithilfe von Algoryhtmen und eventuell unter verwendung eines \textbf{Schlüssels} in ein Geheimtext(\textbf{Chifftrat}) umgewandelt. Je nach Verfahren werden mehrere oder garkeine Schlüssel Verwendet. Der bzw. die Schlüssel fungiert dabei als Werkzeug zur chiffrierung und \textbf{dechiffrierung}(entschlüsslung) von Klartexten und Chiffraten.
+Das Chiffrat ist das ergebnis der chiffrierung und wirkt wie eine anreiung zufälliger Zeichen. Die Abbildungsvorschrift oder Verschlüsselungsverfahren wird auch als \textbf{Chiffre} bezeichnet, welche den Klartext in ein Chiffrat transformiert. \parencite{meinelGrundbegriffeKryptografie2014}
+\newpage
+Ein (\textbf{Kryptosystem}) wird in dieser Arbeit als Verschlüsselungsverfahren beschrieben. und kann mit dem 6-Tupel $(M, C, K_E, K_D, E, D)$ beschrieben werden. Dabei ist:
+\begin{itemize}[noitemsep]
+    \item $M$: Menge aller zulässigen Klartexten
+    \item $C$: Menge aller Chiffrate
+    \item $K_E$: Endliche nicht-leere Menge aller Verschlüsselungs-Schlüssel
+    \item $K_D$: Endliche nicht-leere Menge aller Entschlüsselungs-Schlüssel
+    \item $E$: Verschlüsselungsfunktion \[E: M \times K_E \rightarrow C\] 
+    \item $D$: Entschlüsselungsfunktion \[D: C \times K_D \rightarrow M\]
+\end{itemize}
+Daraus muss für jeden zulässigen Klartext $m \in M$ und die passende Entschlüsselungsfunktion zur Verschlüsselungsfunktion $k_e \in K_E, k_d \in K_D$ folgede Definition gelten: \[ D(E(m, k_e), k_d) = m\]
+Diese gleichung sagt aus das jeder Chiffretext mit der dazugehörigen Entschlüsselungsfunktion reproduziert werden kann. 
+
+\subsection{Symmetrische und asymmetrische Verschlüsselung}
+Der Hauptunterschied der symmetrischen und asymmetrischen Verschlüsselung ist die Verwendung gleicher oder unterschiedlicher Schlüssel der Ver -und Entschlüsselung. 
+
+Bei der \textbf{symmetrischen Verschlüsselung} wird für beide Vorgänge derselbe Schlüssel genutzt. Dieser muss aber auf auf sichere Weise zwischen den beiden kommunikations Partnern ausgetauscht und geheim glehalten werden. Der Vorteil bei dieser Methode ist, dass große Datenmengen schneller ver -und entschlüsselt werden können. Aber die sichere Verteilung und Verwaltung der Schlüssel, vorallem bei großen Nutzergruppen, ist herausfordernd, da die nötige Schlüssel anzahl, solange jeder Kommunikationspartner mit jedem einen gemeinsamen Schlüssel benötigt, quadratisch mit der Anzahö der Kommunikationspartner wächst. \parencite{hifingerGrundlagenVerschluesselung}
+ \[K_{sym}(n) = \frac{n(n-1)}{2}\]
+Mathematisch ist also der  Verschlüsselungs-Schlüssel gleich dem Entschlüsselungs-Schlüssel: $k_e = k_d = k$ und kann mit folgenden funktionen beschrieben werden:\[c = E(m, k),\qquad  m = D(c, k)\]
+
+Im gegensatzt zur dazu benutzt die \textbf{asymmetrische Verschlüsselung} zwei sich ergänzende Schlüssel für die Chiffrierung und Dechiffrierung. Der Schlüssel für die Verschlüsselung wird auch \textbf{öffentlicher Schlüssel(Public Key)} genannt und kann frei zugänglich sein, da man aus ihm nicht so leicht den privaten Schlüssel berechnen. Der Dazugehörige \textbf{private Schlüssel (private Key)} muss hingegen geheimbleiben.
+
+Der private Schlüssel wird als Entschlüsselungs-Schlüssel für den Chiffretext benutzt. Das heißt das jeder mit dem  Public Key eines Empfängers eine Nachricht verschlüsseln kann, aber die entschlüsslung ist dabei nur mit dem dazugehörigen private Key möglich. Der Nachteil dieser Methode ist, dass es für große Datenmengen durch den hohen Rechenaufwand und hohen Ressourcenverbrauch langsamer und dadurch eher ungünstig ist. Aber im gegensatzt zur symmetrischen Verschlüsselung vereinfacht die Schlüsselverteilung, da keine Schlüssel zwischen jedem Kommunikationspartner im vorraus ausgetauscht werden müssen. Jeder Kommunikationspartner 2 Schlüssel besitzt, dadurch ergibt sich bei $n$ Kommunikationspartner folgender lineare Anstieg der Schlüssel Anzahl: 
+\[K_{asym}(n) = 2n\]
+Da hier die Schlüssel für die Ver -und Entschlüsslung unterschiedlich sind, \\
+$k_e = k_{pub}, \quad k_d = k_{priv}$ ergeben sich folgende Ver -und Entschlüsselungsfunktionen: \[c = E(m, k_{pub}),\qquad  m = D(c, k_{priv})\]
+
+\subsubsection{Hybride Verschlüsselung}
+Um die Vorteile beider Verfahren zu verbinden werden die \textbf{Hybriden Verschlüsselungsverfahren} benutzt. Sie verwenden die Methoden beider Verfahren. Die Verschlüsselung der Klartexte erfolgt über die Symmetrische Verschlüsselung damit große Datenmengen ohne großer Rechenleistung schnell Verschlüsselt werden können. Während die Verteilung der Schlüssel über die asymmetrische Verschlüsselung erfolgt. Eine möglichkeit ist es den Schlüssel des Chifrentextes bei jedem Klartext neu zu generieren und mit dem öffentlichen Schlüssel des Empfängers zu chiffrieren.
+Dieser wird danach mit dem Chiffrat zu übertragen. Der Empfänger kann anschließend den symmetrischen Schlüssel mithilfe seines privaten Schlüssels wieder herstellen und damit den Chiffretext wieder dechiffrierren 
+
+
+\subsection{Mathematische Grundlagen}
 
 
 
+
+\newpage
 
 \nocite{*}
 \printbibliography[title={Literaturverzeichnis}]
 
-\end{document}
 
+\end{document}
